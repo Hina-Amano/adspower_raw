@@ -1,0 +1,25 @@
+{
+  "name": "adspower_global",
+  "version": "7.12.29",
+  "description": "AdsPower Global",
+  "main": "./dist/main.js",
+  "homepage": "https://www.adspower.com/",
+  "author": "AdsPower <support@adspower.net>",
+  "license": "ISC",
+  "dependencies": {
+    "@babel/runtime": "^7.27.1",
+    "@electron/remote": "^2.0.12",
+    "axios": "^0.20.0",
+    "electron-log": "^4.2.4",
+    "electron-store": "^8.0.1",
+    "electron-updater": "^5.0.6",
+    "extract-zip": "2.0.1",
+    "ico-endec": "^0.1.6",
+    "jsonwebtoken": "^9.0.2",
+    "koffi": "^2.11.0",
+    "mailparser": "^3.7.2",
+    "puppeteer-core": "^24.7.2",
+    "rimraf": "^2.2.8",
+    "sharp": "^0.34.2"
+  }
+}
