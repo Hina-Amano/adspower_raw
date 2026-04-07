@@ -1,0 +1,1 @@
+module.exports = require(/*webcrack:missing*/"./fs.js");
