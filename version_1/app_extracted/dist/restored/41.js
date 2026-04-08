@@ -1,1 +1,0 @@
-module.exports = require(/*webcrack:missing*/"./extract-zip.js");

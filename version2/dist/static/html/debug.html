@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Debug Node</title>
+    <style>
+        body{
+            font-size: 12px;
+            background: rgba(0, 0, 0, .85);
+            color: #fff;
+            padding: 0;
+            margin: 0;
+        }
+        pre{
+            white-space: pre-wrap;
+            word-break: break-all;
+            padding: 10px;
+            margin: 0;
+            font-family: sans-serif;
+        }
+        pre:nth-child(odd) {
+            background-color: rgba(255, 255, 255, .2);
+        }
+        .header{
+            position: fixed;
+            left: 0;
+            top: 0;
+            right: 0;
+            background-color: #000;
+            padding: 5px 10px;
+            border-bottom: 1px solid #fff;
+            vertical-align: middle;
+            overflow: hidden;
+        }
+        .header button {
+            vertical-align: middle;
+            cursor: pointer;
+        }
+        .header button + button{
+            margin-left: 10px;
+        }
+        .header label{
+            float: right;
+            line-height: 18px;
+            cursor: pointer;
+        }
+        #app{padding-top: 36px};
+    </style>
+</head>
+<body>
+    <div id="app">
+        <div class="header">
+            <button id="restart">Retart</button>
+            <button id="stop">Stop</button>
+            <button id="browser">Open</button>
+            <button id="kill">Kill All</button>
+            <label><input type="checkbox" id="auto" checked> Auto</label>
+        </div>
+    </div>
+    <script type="text/javascript">
+        const { ipcRenderer } = require('electron');
+        ipcRenderer.on('send-msg', (event, msg) => {
+            const message = `${ msg }`;
+            const aaa = document.createElement('pre');
+            aaa.innerHTML = message && message.replace('[32m', '').replace('[39m', '');
+            if (message.indexOf('<--') !== -1) {
+                aaa.style.color = '#17e8ff';
+            }
+            if (message.indexOf('-->') !== -1) {
+                aaa.style.color = '#a3f5b9';
+            }
+            if (message.indexOf('[ERROR]') !== -1 || message.indexOf(' err:') !== -1 || message.indexOf(' error:') !== -1) {
+                aaa.style.color = '#ff5050';
+            }
+            if (message.indexOf('启动浏览器') !== -1) {
+                aaa.style.background = '#102b54';
+            }
+            document.getElementById('app').append(aaa);
+            if (document.querySelector('#auto').checked) {
+                const height = document.body.scrollHeight;
+                window.scroll({top: height, left: 0, behavior: 'smooth'});
+            }
+        });
+        document.getElementById('restart').addEventListener('click', function() {
+            ipcRenderer.send('send-msg', 'restartNode');
+        })
+        document.getElementById('stop').addEventListener('click', function() {
+            ipcRenderer.send('send-msg', 'stopNode');
+        })
+        document.getElementById('browser').addEventListener('click', function() {
+            ipcRenderer.send('send-msg', 'testBrowser');
+        })
+        document.getElementById('kill').addEventListener('click', function() {
+            ipcRenderer.send('send-msg', 'killBrowser');
+        })
+    </script>
+</body>
+</html>
